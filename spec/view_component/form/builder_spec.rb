@@ -304,6 +304,14 @@ RSpec.describe ViewComponent::Form::Builder, type: :builder do
     end
   end
 
+  it_behaves_like "the default form builder", :button
+  it_behaves_like "the default form builder", :button, "Save", class: "primary"
+  it_behaves_like "the default form builder", :button, :draft
+  it_behaves_like "the default form builder", :button, :draft, value: "true", class: "secondary"
+  it_behaves_like "the default form builder", :button, "Delete", formmethod: :delete
+  it_behaves_like "the default form builder", :button, "Delete", formmethod: :delete, name: "action"
+  it_behaves_like "the default form builder", :button, "Delete", formmethod: :delete, value: "all"
+  it_behaves_like "the default form builder", :button, "Search", formmethod: :get
   it_behaves_like "the default form builder", :submit
 
   it_behaves_like "the default form builder", :text_area, :detail

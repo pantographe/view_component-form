@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Keep the saved value of `rich_textarea`, or its `value:`, over its block, used only when there's no rich text yet, like Rails (#267)
 - Leave the builder's options (`object`, `index`…) out of the HTML attributes of `error_message` and `hint` (#255)
 - Translate the `label` block argument with its `value:`, and keep a string `"value"` key in the `for` attribute, like Rails (#266)
+- Name a `button` after the attribute given as a Symbol (`f.button :draft`), and send a `formmethod:` other than get or post as `_method`, like Rails (#275)
 
 ## [0.4.0] - 2026-11-11
 ### Added
