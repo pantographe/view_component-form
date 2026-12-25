@@ -79,13 +79,18 @@ module ViewComponent
           render_component(:submit, value, options)
         end
 
+        # Like Rails, a Symbol names the button after an attribute
         def button(value = nil, options = {}, &)
-          if value.is_a?(Hash)
+          case value
+          when Hash
             options = value
             value = nil
+          when Symbol
+            options = { name: field_name(value), id: field_id(value) }.merge(options)
+            value = nil
           end
-          value ||= submit_default_value
-          render_component(:button, value, options, &)
+
+          render_component(:button, value || submit_default_value, formmethod_options(options), &)
         end
 
         # See: https://github.com/rails/rails/blob/fe76a95b0d252a2d7c25e69498b720c96b243ea2/actionview/lib/action_view/helpers/form_options_helper.rb
@@ -174,6 +179,17 @@ module ViewComponent
           def rich_text_area(method, options = {}, &)
             render_component(:rich_text_area, @object_name, method, objectify_options(options), &)
           end
+        end
+
+        private
+
+        # Like Rails, a formmethod other than get or post is sent as the `_method` param
+        def formmethod_options(options)
+          formmethod = options[:formmethod]
+          return options if formmethod.blank? || /post|get/i.match?(formmethod)
+          return options if options.key?(:name) || options.key?(:value)
+
+          options.merge(formmethod: :post, name: "_method", value: formmethod)
         end
       end
     end
